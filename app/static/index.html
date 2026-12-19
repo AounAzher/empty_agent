@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk Agent: you stay in control</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#task">Skip to task box</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◧</span>
+      <div>
+        <h1>Desk Agent</h1>
+        <p class="tagline">It plans. You decide.</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="planner-badge" class="badge" title="Which planner is making the plans"></span>
+      <button id="stop-btn" class="btn btn-stop" type="button" aria-keyshortcuts="Escape">
+        <span aria-hidden="true">■</span> Stop
+      </button>
+    </div>
+  </header>
+
+  <!-- Screen readers hear every status change here -->
+  <p id="status" class="status" role="status" aria-live="polite">Ready. Type a task to begin.</p>
+
+  <main class="layout">
+    <section class="col-main" aria-labelledby="task-h">
+      <h2 id="task-h">1. What should I do?</h2>
+      <form id="task-form" class="task-form">
+        <label for="task" class="sr-only">Describe your task</label>
+        <textarea id="task" rows="2" placeholder="e.g. Sort my files by type" required></textarea>
+        <div class="task-actions">
+          <!-- PHASE 3: voice input button goes here -->
+          <button id="plan-btn" class="btn btn-primary" type="submit">Make a plan</button>
+        </div>
+      </form>
+      <div class="examples" aria-label="Example tasks">
+        <span>Try:</span>
+        <button type="button" class="chip">Sort my files by type</button>
+        <button type="button" class="chip">Move all pdf files into Reports</button>
+        <button type="button" class="chip">Copy the text files in Forms into a sheet called students</button>
+        <button type="button" class="chip">Delete all .tmp files</button>
+      </div>
+
+      <div id="mood" class="notice notice-calm" hidden></div>
+
+      <h2 id="plan-h">2. Check the plan</h2>
+      <div id="plan-meta"></div>
+      <ol id="steps" class="steps" aria-labelledby="plan-h"></ol>
+      <div id="suggestions" class="suggestions" hidden></div>
+    </section>
+
+    <aside class="col-side">
+      <section aria-labelledby="undo-h" class="card">
+        <h2 id="undo-h">Undo</h2>
+        <button id="undo-btn" class="btn btn-undo" type="button" disabled aria-keyshortcuts="Control+Z">
+          <span aria-hidden="true">↶</span> Undo last action
+        </button>
+        <p id="undo-label" class="muted small"></p>
+      </section>
+
+      <section aria-labelledby="log-h" class="card">
+        <h2 id="log-h">Action log</h2>
+        <ul id="log" class="log"></ul>
+      </section>
+
+      <section aria-labelledby="ws-h" class="card">
+        <h2 id="ws-h">Safe folder</h2>
+        <p id="ws-root" class="muted small mono"></p>
+        <ul id="tree" class="tree"></ul>
+        <button id="reset-btn" class="btn btn-ghost small" type="button">Reset demo files</button>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
